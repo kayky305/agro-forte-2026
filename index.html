@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senhas Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Gerador de Senhas Seguro</h2>
+        
+        <div class="display-container">
+            <input type="text" id="password-display" readonly placeholder="Sua senha aparecerá aqui">
+            <button id="btn-copy" onclick="copyPassword()">Copiar</button>
+        </div>
+
+        <div class="form-control">
+            <label for="length">Tamanho da Senha: <span id="length-val">12</span></label>
+            <input type="range" id="length" min="6" max="30" value="12" oninput="updateLengthVal(this.value)">
+        </div>
+
+        <div class="options">
+            <div class="form-control">
+                <input type="checkbox" id="uppercase" checked>
+                <label for="uppercase">Incluir Letras Maiúsculas (A-Z)</label>
+            </div>
+            <div class="form-control">
+                <input type="checkbox" id="lowercase" checked>
+                <label for="lowercase">Incluir Letras Minúsculas (a-z)</label>
+            </div>
+            <div class="form-control">
+                <input type="checkbox" id="numbers" checked>
+                <label for="numbers">Incluir Números (0-9)</label>
+            </div>
+            <div class="form-control">
+                <input type="checkbox" id="symbols">
+                <label for="symbols">Incluir Símbolos (!@#$%^&*)</label>
+            </div>
+        </div>
+
+        <button id="btn-generate" onclick="generatePassword()">Gerar Senha</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
